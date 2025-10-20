@@ -1,0 +1,7 @@
+GET http://localhost:8000/profiles/housemanagers
+
+###
+GET http://localhost:8000/test-media/
+
+###
+GET https://house-managers-api.onrender.com/housemanagers/

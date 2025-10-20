@@ -1,0 +1,45 @@
+.loginContainer {
+    width: 300px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.loginContainer label {
+    display: block;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.loginContainer input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 0.2px solid black;
+}
+
+.loginContainer button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.loginContainer button:disabled {
+    background-color: #a0c4ff;
+}
+
+.loginError {
+    color: red;
+    margin-bottom: 15px;
+}
+

@@ -1,0 +1,52 @@
+.regContainer{
+    width: 300px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.regH2{
+    text-align: center;
+}
+
+.regMessage{
+    text-align: center;
+    color: brown;
+    font-size: 18px;
+    padding: 10px;
+    background-color: beige;
+    border-radius: 5px;
+}
+
+.regContainer form{
+    display: flex;
+    flex-direction: column;
+}
+
+.regContainer form input{
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 0.2px solid black;
+}
+
+.regContainer form select, button{
+    width: 30%;
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.regContainer form button{
+    width: 30%;
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: rgb(84, 134, 134);
+    cursor: pointer;
+}

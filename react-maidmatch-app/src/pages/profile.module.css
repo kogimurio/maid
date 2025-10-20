@@ -1,0 +1,129 @@
+.profileContainer {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profileHeader {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.contractSection {
+  margin-top: 12px;
+  margin-left: 20px;
+}
+
+.profileImage {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin-right: 20px;
+  object-fit: cover;
+}
+
+.userType {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.rating {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+
+.searchProfile {
+  display: block;
+  margin-top: 25px;
+  margin-left: auto;
+  text-align: right;
+  color: #1a73e8; 
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.searchProfile:hover {
+  text-decoration: underline;
+}
+
+.aboutSection,
+.detailsSection,
+.reviewsSection {
+  margin-bottom: 20px;
+}
+
+.profileContainer h2 {
+  font-size: 1.5rem;
+  color: #333;
+  border-bottom: 2px solid #ff9800;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.detailsSection ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.detailsSection li {
+  margin-bottom: 5px;
+}
+
+.reviewsSection .review {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.reviewDate {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.editButton,
+.hireButton {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.editButton {
+  background: #1a73e8;
+  color: white;
+}
+
+.hireButton {
+  background: #ff9800;
+  color: white;
+}
+
+.loadingContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh
+}
+
+.spinner {
+  color: blue;
+  font-size: 2rem;
+  margin-right: 10px;
+}
+
+.loadingText {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: gray;
+}

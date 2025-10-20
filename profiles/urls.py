@@ -1,0 +1,32 @@
+from django.urls import path
+from .import views
+
+urlpatterns = [
+    path('profile/', views.profileView, name='profile'),
+    path('album_list/<int:house_manager_id>/', views.get_albums, name='album-list'),
+    path('album_images/<int:album_id>/', views.get_album_images, name='album-images'),
+    path('search/', views.searchView, name='search'),
+    path('house-manager/<int:id>/', views.houseManagerProfileView, name='houseManagerProfile'),
+    path('employer/<int:id>/', views.employerProfileView, name='employerProfile'),
+    path('contact-house-manager/', views.contact_house_manager, name='contactHouseManager'),
+    path('contact-employer/', views.contact_employer, name='contactEmployer'),
+    path('reviews/<int:id>/', views.getReviewView, name='getReviews'),
+    path('reviews_submit/<str:user_type>/<int:id>/', views.reviewSubmitView, name='reviewSubmit'),
+    path('create_contract/', views.createContractView, name='create_contract'),
+    path('contracts/<int:house_manager_id>/', views.fetchContractView, name='fetchContract'),
+    path('single_contract/<int:contract_id>/', views.fetchSingleContractView, name='single-contract'),
+    path('contract_notification/<int:notification_id>/', views.fetch_contract_from_notification, name='notification-contract'),
+    path('contract_accept/<int:contract_id>/', views.handle_accept_view, name='contract-accepted'),
+    path('contract_decline/<int:contract_id>/', views.handle_declined_view, name='contract-declined'),
+    path('custom_user_id/<int:id>/', views.getCustomUserId, name='custom_user_id'),
+    path('notification_list/', views.notification_list_view, name='notification-list'),
+    path('notification_mark_as_read/<int:notification_id>/', views.notification_mark_as_read_view, name='notification-update'),
+    path('housemanagers/', views.fetch_house_managers, name='fetchHouseManagers'),
+    path('reviews-aside/<int:house_manager_id>/', views.houseManagerReviewsAside, name='reviewsAside'),
+    path('find_house_manager/', views.houseManagerFilter, name='findHouseManager'),
+    path('contact_maid_match/', views.contactMaidMatch, name='contactMaidMatch'),
+    path('inbox/', views.inbox_view, name='inbox'),
+    path('send_message/', views.send_message_view, name='send-message'),
+    path('mark_message_read/<int:message_id>/', views.mark_message_as_read_view, name='mark-read'),
+    path('test-media/', views.list_profile_images, name='test-media'),
+]

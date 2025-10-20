@@ -1,0 +1,502 @@
+
+/node_modules
+.db.sqlite3
+.package.json
+.package-lock.json
+/secrets.json
+src/settings.py
+site/accounts/migrations/*
+site/accounts/__pycache__/*
+site/profiles/migrations/*
+site/profiles/__pycache__/*
+site/src/migrations/*
+site/src/__pycache__/*
+site/react-maidmatch-app/__pycache__/*
+site/react-maidmatch-app/build/*
+site/react-maidmatch-app/dist/*
+site/react-maidmatch-app/node_modules/*
+venv/
+secrets.json
+/Scripts
+/Lib
+
+
+
+
+
+
+
+
+
+4. Improvements and Features to Add
+Pagination: If the dataset is large, implement pagination to avoid overloading the frontend with too much data.
+
+Error Handling: Handle cases where the backend service is unavailable, or the query yields no results.
+
+Advanced Filters: Allow filtering by additional criteria (e.g., rating, salary range, etc.) using query parameters.
+
+Search Suggestion: Provide autocomplete suggestions as the user types in the search bar.
+
+
+
+Facebook achieves good-quality and full-display images by combining proper image styling techniques with responsive design. Here's a breakdown of how Facebook likely achieves its consistent and visually appealing image presentation:
+
+Key Elements of Facebook's Image Styling:
+High-Quality Images:
+
+Facebook often uses optimized images in JPEG or WebP formats with responsive sizes.
+They serve different image sizes depending on the user's device and screen resolution (responsive image loading).
+Styling Techniques: Facebook's image styling generally uses:
+
+Consistent aspect ratios (like 1:1, 4:3, or 16:9) for images to avoid distortion.
+CSS properties like object-fit to ensure the image fills its container without stretching.
+Enhancing Your CSS for High-Quality and Full Images:
+Here’s how you can improve your image styling while achieving a Facebook-like look:
+
+CSS:
+css
+Copy code
+.resultImage {
+    width: 200px; /* Set desired container width */
+    height: 230px; /* Set desired container height */
+    border-radius: 10%; /* Apply rounded corners if needed */
+    object-fit: cover; /* Ensures the image fills the space without distortion */
+    object-position: center; /* Centers the image in the frame */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add subtle shadow for a polished look */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smooth hover effect */
+}
+
+.resultImage:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Enhance shadow on hover */
+}
+Ensuring Image Quality:
+Use high-resolution images: Upload images that are at least twice the size of the container for devices with high pixel density (e.g., Retina screens).
+Responsive image loading: Use srcset in HTML to serve different sizes based on the viewport.
+Example:
+html
+Copy code
+<img 
+    class="resultImage" 
+    src="small-image.jpg" 
+    srcset="medium-image.jpg 768w, large-image.jpg 1200w" 
+    sizes="(max-width: 768px) 100vw, 200px" 
+    alt="Profile"
+>
+Tips for Full Display:
+Container Aspect Ratio: Ensure the image container has an aspect ratio matching your content. You can use aspect-ratio in CSS:
+
+css
+Copy code
+.resultImage {
+    aspect-ratio: 4 / 3; /* Adjust ratio as needed */
+    width: 100%; /* Ensure responsiveness */
+    object-fit: cover;
+}
+CDN Optimization: Use a Content Delivery Network (CDN) like Cloudinary or Imgix to serve optimized images dynamically. These platforms resize and compress images while maintaining quality.
+
+Final Result:
+Your .resultImage style with these enhancements will closely resemble Facebook's approach, displaying images with high quality, a polished look, and responsive behavior.
+
+Open a Contact Form: Create a modal or navigate to a contact form page.
+
+javascript
+Copy code
+const handleContactClick = () => {
+  // Navigate to a contact form or show a modal
+  console.log(`Navigating to contact form for ${profile.first_name}`);
+};
+Send an Email: If you want to send an email, use a mailto link:
+
+jsx
+Copy code
+<button
+  className={styles.contactButton}
+  onClick={() =>
+    (window.location.href = `mailto:${profile.email}?subject=Inquiry about house manager position`)
+  }
+>
+  Contact
+</button>
+Send a Message via API: If you have a messaging system in your app:
+
+javascript
+Copy code
+const handleContactClick = () => {
+  axios.post("http://localhost:8000/messages/", {
+    recipient_id: profile.id,
+    message: "Hello, I am interested in hiring you.",
+  });
+};
+Final Component
+Your final HouseManagerProfile component now includes the Contact button. Let me know if you’d like to implement a specific feature like a contact form or messaging system!
+
+
+If you'd like to replace the send_mail function with a third-party messaging API (like Twilio for SMS or another API for email), you can adapt your code accordingly. Here's how you can integrate Twilio for SMS notifications or a custom email API.
+
+Using Twilio for SMS Notifications:
+Install Twilio SDK:
+
+bash
+Copy code
+pip install twilio
+Set up Twilio Configuration: Add your Twilio credentials to your settings.py or environment variables:
+
+python
+Copy code
+TWILIO_ACCOUNT_SID = 'your_account_sid'
+TWILIO_AUTH_TOKEN = 'your_auth_token'
+TWILIO_PHONE_NUMBER = 'your_twilio_phone_number'
+Update Your View:
+
+python
+Copy code
+from twilio.rest import Client
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def contact_house_manager(request):
+    try:
+        print('Authenticated user:', request.user)
+        house_manager = HouseManager.objects.get(id=request.data.get('houseManagerId'))
+        serializer = ContactMessageSerializer(data=request.data)
+        if serializer.is_valid():
+            message_content = serializer.validated_data['message']
+            sender_name = f"{request.user.first_name} {request.user.last_name}"
+            recipient_phone = house_manager.phone_number  # Ensure phone number is available
+            
+            if not recipient_phone:
+                return Response(
+                    {'error': 'House manager does not have a valid phone number'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+            
+            # Send SMS using Twilio
+            client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+            client.messages.create(
+                body=f"New message from {sender_name}: {message_content}",
+                from_=settings.TWILIO_PHONE_NUMBER,
+                to=recipient_phone
+            )
+            
+            return Response({'message': 'Message sent successfully'}, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    except HouseManager.DoesNotExist:
+        return Response({'error': 'House manager not found'}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        print('Error:', e)
+        return Response({'error': 'An error occurred while sending the message'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+To send messages to the house manager using Twilio, you have a few options based on the type of communication you want:
+
+1. SMS (Text Messaging)
+Use Case: Send short text messages directly to the house manager's phone number.
+Setup Steps:
+Sign up for a Twilio account and get a Twilio phone number.
+
+Use the Twilio SMS API to send messages.
+
+Example:
+
+python
+Copy code
+from twilio.rest import Client
+
+# Twilio credentials
+account_sid = 'your_account_sid'
+auth_token = 'your_auth_token'
+client = Client(account_sid, auth_token)
+
+# Send SMS
+message = client.messages.create(
+    body="Hello, you have a new message from the platform!",
+    from_='+1234567890',  # Your Twilio phone number
+    to='+0987654321'  # House manager's phone number
+)
+
+print(message.sid)
+2. WhatsApp Messaging
+Use Case: Send messages via WhatsApp for better engagement.
+Setup Steps:
+Enable WhatsApp for your Twilio account.
+
+Verify the sender's and recipient's phone numbers.
+
+Use the Twilio WhatsApp API to send messages.
+
+Example:
+
+python
+Copy code
+from twilio.rest import Client
+
+# Twilio credentials
+account_sid = 'your_account_sid'
+auth_token = 'your_auth_token'
+client = Client(account_sid, auth_token)
+
+# Send WhatsApp message
+message = client.messages.create(
+    body="Hello, you have a new message from the platform!",
+    from_='whatsapp:+14155238886',  # Twilio WhatsApp sandbox number
+    to='whatsapp:+0987654321'  # House manager's WhatsApp number
+)
+
+print(message.sid)
+3. Email as Fallback (Optional)
+If you want to use Twilio SendGrid for email as a fallback when the recipient cannot receive SMS/WhatsApp messages, you can configure that alongside.
+
+Recommendation:
+For Professional Use: SMS or WhatsApp, depending on your target audience's preference.
+For Global Reach: Use WhatsApp because of its popularity and cost-effectiveness.
+Fallback: Always have email as a backup in case messaging fails.
+Let me know which direction you'd like to take, and I can guide you further!
+
+
+
+Suggestions for Enhancements
+Frontend Contract Interaction:
+
+Notify the logged-in user when a contract status changes (e.g., add a success toast or modal after the status update).
+Add visual indicators to differentiate accepted, declined, or pending statuses (e.g., color-coded status tags).
+User-Friendly Forms:
+
+Include character counters for the review and contact forms to guide users.
+Disable the submit button until the form is filled correctly to prevent invalid submissions.
+Responsive Design:
+
+Ensure the layout is mobile-friendly by testing it with different screen sizes.
+Use CSS media queries to adapt the profile layout for smaller screens.
+Error Feedback:
+
+Provide more user-friendly error messages, such as distinguishing between network errors and validation errors.
+Improved Review Display:
+
+Add pagination for the review section if there are many reviews.
+Optionally, sort reviews by date or rating.
+Contract Status History:
+
+Display a timeline or log of contract status updates for transparency and better tracking.
+
+
+
+
+
+Creating a Contract (Request):
+
+Initiated by One Party:
+Example: An employer creates a contract request and sends it to a house manager.
+The initial status of the contract could be Pending.
+Notification:
+
+The recipient (house manager in this case) is notified of the new contract request:
+Through an in-app notification.
+Via email or SMS (optional).
+Recipient’s Action:
+
+The recipient (house manager) views the details of the contract and chooses one of the following actions:
+Accept:
+Updates the contract status to Accepted.
+Indicates that the house manager agrees to the terms.
+Decline:
+Updates the contract status to Declined.
+Indicates that the house manager does not agree or is unavailable.
+
+Feedback to the Requester:
+
+The requester (employer) is informed of the recipient's action (e.g., status updates to Accepted or Declined).
+
+
+NOTIFICATIONS
+1. Real-Time Notification (Using WebSockets)
+If you want instant notifications:
+
+Steps:
+Backend Setup:
+
+Use a WebSocket library (e.g., Django Channels).
+Create a WebSocket connection between the backend and the frontend.
+Event Trigger:
+
+When the employer creates a contract, send a real-time notification to the house manager via the WebSocket.
+Frontend Handling:
+
+In the house manager's dashboard, listen for WebSocket messages.
+Show a notification popup or a badge indicating a new contract.
+Example:
+Backend (Django Channels):
+
+python
+Copy code
+from channels.layers import get_channel_layer
+from asgiref.sync import async_to_sync
+
+def notify_house_manager(contract):
+    channel_layer = get_channel_layer()
+    async_to_sync(channel_layer.group_send)(
+        f"user_{contract.house_manager.id}",  # Unique group for the house manager
+        {
+            "type": "new_contract_notification",
+            "message": f"You have a new contract from {contract.employer.name}!"
+        }
+    )
+Frontend:
+
+javascript
+Copy code
+const socket = new WebSocket('ws://localhost:8000/ws/notifications/');
+
+socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    alert(data.message); // Show an alert or display in the UI
+};
+2. Email Notification
+Send an email to the house manager.
+
+Steps:
+Backend Setup:
+Use Django's email library or a service like SendGrid.
+When a contract is created, trigger an email to the house manager.
+Example:
+python
+Copy code
+from django.core.mail import send_mail
+
+def send_contract_email(contract):
+    subject = "New Contract Notification"
+    message = f"Hi {contract.house_manager.name}, you have a new contract from {contract.employer.name}. Log in to view the details."
+    send_mail(
+        subject,
+        message,
+        'noreply@maidmatch.com',
+        [contract.house_manager.email],
+        fail_silently=False,
+    )
+3. In-App Notification (Notification Bell or Section)
+Show notifications within the app.
+
+Steps:
+Backend:
+
+Create a Notification model to store messages.
+Save a new notification when a contract is created.
+python
+Copy code
+class Notification(models.Model):
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)
+Frontend:
+
+Query the house manager's notifications from the backend.
+Display unread notifications in a notification bell or section.
+javascript
+Copy code
+useEffect(() => {
+    fetch('/api/notifications')
+        .then(res => res.json())
+        .then(data => setNotifications(data));
+}, []);
+
+return (
+    <div>
+        {notifications.map((notif) => (
+            <div key={notif.id}>
+                <p>{notif.message}</p>
+            </div>
+        ))}
+    </div>
+);
+4. Push Notification (Browser or Mobile)
+Use push notifications for desktop or mobile alerts.
+
+Steps:
+Service Integration:
+
+Use a service like Firebase Cloud Messaging (FCM) or OneSignal.
+When a contract is created, send a push notification to the house manager.
+Frontend Setup:
+
+Implement the push notification library to subscribe users to notifications.
+Best Option Based on Your Project
+In-App Notification is ideal if your platform already has a dashboard.
+Combine it with Email Notification to ensure users get notified even if they're offline.
+For a more interactive experience, consider Real-Time Notifications using WebSockets.
+
+Real-time Updates: If you want to show live notifications or real-time updates, consider adding a notification bell icon or a banner that shows new updates without requiring a page refresh.
+
+Dynamic Updates:
+Consider using WebSockets or polling to notify the user instantly when new notifications or updates are available in the dashboard.
+
+
+Sections to Include in the Settings Template
+Profile Settings
+
+Update profile picture.
+Edit personal information (name, email, phone number, etc.).
+Manage address/location details.
+Account Settings
+
+Change username.
+Update email address or phone number.
+Deactivate or delete account.
+Password and Security
+
+Change password.
+Enable Two-Factor Authentication (e.g., via SMS or email).
+View recent login activity.
+Manage connected devices or active sessions.
+Notification Preferences
+
+Enable/disable email notifications (e.g., for new contracts, messages).
+Enable/disable SMS notifications.
+Choose notification frequency (e.g., instant, daily summary).
+Preferences
+
+Language preferences.
+Privacy settings (e.g., visibility of profile details).
+Theme selection (light/dark mode).
+Help & Support
+
+Access FAQs or a knowledge base.
+Contact customer support.
+View app version and legal terms (Privacy Policy, Terms of Service).
+
+
+Features
+Profile Settings: Edit name, email, and phone number.
+Security Settings: Change password and enable Two-Factor Authentication.
+Notifications: Enable/disable email and SMS notifications.
+Preferences: Choose between light and dark themes.
+Save Button: Save settings and send them to the backend.
+Next Steps
+Connect the form to a backend API to persist changes.
+Use state management (e.g., Redux or Context API) for global settings.
+Add mobile responsiveness for smaller screens.
+This setup ensures a user-friendly, modern settings page for MaidMatch.
+
+
+6. Possible Improvements For Notification
+Error Handling: Provide user-friendly error messages when API calls fail.
+Pagination: Implement pagination or infinite scrolling for large notification lists.
+Real-Time Updates: Use WebSockets or polling to keep the notifications list updated in real-time.
+
+Suggestions for Improvement For Notification
+Backend:
+Add validation to ensure a Contract exists before creating a Notification.
+Include more granular error messages in exception handling.
+Frontend:
+Provide better UX for loading states (e.g., skeleton loaders).
+Include a confirmation dialog before accepting or declining a contract.
+Add pagination or filtering for long notification lists.
+
+
+
+
+
+s i t e / v e n v / 
+ 
+ s i t e / v e n v / 
+ 
+ 

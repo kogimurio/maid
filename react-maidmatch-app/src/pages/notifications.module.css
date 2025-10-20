@@ -1,0 +1,201 @@
+body, html {
+    min-height: 100vh;
+}
+
+.contractNotification {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    margin: 16px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.icon {
+    font-size: 24px;
+    margin-right: 8px;
+    color: #4caf50;
+}
+
+.status {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status span {
+    text-transform: capitalize;
+}
+
+.status.unread {
+    color: #ff9800;
+}
+
+.status.read {
+    color: #2196f3;
+}
+
+.status.accepted {
+    color: #4caf50;
+}
+
+.status.declined {
+    color: #f44336;
+}
+
+.body {
+    margin-bottom: 16px;
+}
+
+.viewDetailsButton {
+    background-color: #2196f3;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.viewDetailsButton:hover {
+    background-color: #1976d2;
+}
+
+.actions button {
+    margin-right: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+.acceptButton {
+    background-color: #4caf50;
+    color: white;
+}
+
+.acceptButton:hover {
+    background-color: #388e3c;
+}
+
+.declineButton {
+    background-color: #f44336;
+    color: white;
+}
+
+.declineButton:hover {
+    background-color: #d32f2f;
+}
+
+.modal {
+    background-color: white;
+    padding: 20px;
+    width: 50%;
+    margin: auto;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+    top: 20%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.viewDetails {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.actions button {
+    margin: 10px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.acceptButton {
+    background-color: #28a745;
+    color: white;
+}
+
+.acceptButton:hover {
+    background-color: #218838;
+}
+
+.declineButton {
+    background-color: #6c757d;
+    color: white;
+}
+
+.declineButton:hover {
+    background-color: #545b62;
+}
+
+
+
+.divButtons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeButton {
+    background-color: #6c757d;
+    color: white;
+    margin-left: 10px;
+}
+
+.markAsReadButton {
+    background-color: #ffc107;
+    color: white; /* Change font color for consistency */
+    margin-left: 18px;
+}
+
+
+.markAsReadButton:hover {
+    background-color: #ffb300;
+}
+
+.loadingContent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh
+}
+
+.spinner {
+    color: blue;
+    font-size: 2rem;
+    margin-right: 10px;
+}
+
+.loadingText {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: gray;
+}
